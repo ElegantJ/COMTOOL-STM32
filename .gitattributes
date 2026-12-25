@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.png binary
+*.uvprojx text eol=crlf
+*.s text eol=crlf
+Drivers/** linguist-vendored
+Middlewares/** linguist-vendored
+Core/UI/com_font_14.c linguist-generated

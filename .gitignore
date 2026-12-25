@@ -1,0 +1,7 @@
+/build-check/
+/tools/__pycache__/
+/tests/__pycache__/
+/MDK-ARM/COMTOOL/
+/MDK-ARM/*.uvguix.*
+/MDK-ARM/*.lst
+/.venv/
