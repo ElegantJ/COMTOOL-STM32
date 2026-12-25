@@ -73,6 +73,6 @@ LOG_D("MODULE", "details=%u", value);
 - 真实 LVGL 交互/布局/反复开关页面测试及 180 个中文字形检查通过。
 - ARM Compiler 5 完整编译链接；Keil、EIDE 已登记日志源文件。另编译检查日志等级 0 和 4 的条件分支。
 
-首个 GitHub 预览版默认 INFO 构建占用 ROM 277,864 B，RW+ZI 130,752 B（127.69 KiB），128 KiB 普通 SRAM 静态余量 320 B。这个数字已包含预留的 LVGL/RTOS 堆，运行时可用堆和栈需要查看 HEALTH。完整数字见 `build-check/COMTOOL.map`。
+首个 GitHub 预览版默认 INFO 构建占用 ROM 278,196 B（全新克隆，数值随构建路径变化），RW+ZI 130,752 B（127.69 KiB），128 KiB 普通 SRAM 静态余量 320 B。这个数字已包含预留的 LVGL/RTOS 堆，运行时可用堆和栈需要查看 HEALTH。完整数字见 `build-check/COMTOOL.map`。
 
 上板需验证 CH340 接线与枚举、115200 文本输出、复位启动日志、修改 UART2 参数后日志口保持固定、不同负载下 HEALTH 和丢弃数。尚未烧录，以上主机测试不等于 CH340 实机连通测试。
