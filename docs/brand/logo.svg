@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">COMTOOL</title>
+  <desc id="desc">An open C shaped like a circuit trace with a square pulse and a blue contact.</desc>
+  <rect width="128" height="128" rx="29" fill="#0a1825"/>
+  <g id="mark">
+    <path d="M98 39 69 22Q64 19 59 22L30 39Q25 42 25 48V80Q25 86 30 89L59 106Q64 109 69 106L98 89" fill="none" stroke="#62ecc1" stroke-width="12" stroke-linecap="round"/>
+    <path d="M42 65H53V49H68V79H83V64H99" fill="none" stroke="#62ecc1" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="102" cy="64" r="8" fill="#55baff"/>
+  </g>
+</svg>

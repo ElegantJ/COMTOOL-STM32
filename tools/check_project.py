@@ -29,7 +29,10 @@ for entry in xml.findtext(".//Cads/VariousControls/IncludePath").split(";"):
     check(project.parent, entry)
 docs = list(root.glob("*.md")) + list((root / "docs").rglob("*.md"))
 for doc in docs:
-    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+    text = doc.read_text(encoding="utf-8")
+    links = re.findall(r"\]\(([^)]+)\)", text)
+    links += re.findall(r'<(?:a|img)\b[^>]*?\b(?:href|src)=["\x27]([^"\x27]+)["\x27]', text)
+    for target in links:
         if not target.startswith(("https://", "http://", "#")):
             check(doc.parent, target.split("#")[0])
 if errors:
