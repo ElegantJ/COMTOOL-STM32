@@ -12,6 +12,8 @@ These are host renders of the firmware UI with simulated communication. The curr
 
 ## Try it without a board
 
+**Windows x64 preview** · Sign in to GitHub and open a successful main build under [Host tests](https://github.com/ElegantJ/COMTOOL-STM32/actions/workflows/host.yml). Under Artifacts, download `COMTOOL-Simulator-Windows-x64.zip`, extract it and launch `COMTOOL-Simulator.exe`. Previews are unsigned and kept for 30 days.
+
 With Python 3.12 and MinGW-w64 GCC on Windows, run `python tools/simulator.py`. This builds the same LVGL interface as the firmware and opens a mouse-driven viewer. You can reopen `build-check/ui-host/COMTOOL-Simulator.exe` directly.
 
 1. Select UART, then **配置** (Configure) → **应用配置** (Apply).

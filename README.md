@@ -16,6 +16,8 @@ COMTOOL is a touchscreen bus terminal for UART, SPI, I²C and classic CAN. You c
 
 ## 在 Windows 上试用
 
+**免编译体验** · 登录 GitHub 后，在 [Host tests](https://github.com/ElegantJ/COMTOOL-STM32/actions/workflows/host.yml) 选择一次成功的 main 分支构建，从 Artifacts 下载 `COMTOOL-Simulator-Windows-x64.zip`，解压并打开 `COMTOOL-Simulator.exe`。预览程序未签名，构建产物保留 30 天。也可以从源码构建。
+
 准备 Python 3.12 和 MinGW-w64 GCC，将两者加入 PATH。从仓库根目录运行：
 
 ```powershell

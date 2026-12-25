@@ -1,0 +1,15 @@
+COMTOOL / Windows x64
+https://github.com/ElegantJ/COMTOOL-STM32
+
+解压后打开 COMTOOL-Simulator.exe。鼠标左键模拟触摸。
+选择 UART → 配置 → 应用配置。显示就绪后，点发送 → 发送一次 → 监视。
+两条记录应显示相同的测试字节。点击记录查看详情。
+全部通信均为模拟，不会打开物理串口或向设备写入数据。
+这个预览程序未做代码签名。来源和构建步骤见上方项目主页。
+
+Extract the archive and run COMTOOL-Simulator.exe. Use the mouse to tap.
+Select UART → 配置 (Configure) → 应用配置 (Apply).
+Wait for 就绪 (Ready). Tap 发送 (Send) → 发送一次 (Send once) → 监视 (Monitor).
+Expect one TX and one RX row with the same bytes. Click either row for details.
+All traffic is simulated. No physical devices are accessed.
+This preview is unsigned. The source and build instructions are available above.

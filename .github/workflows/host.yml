@@ -35,5 +35,15 @@ jobs:
         run: python tools/generate_ui_font.py --check
       - name: Exercise the LVGL interface
         run: python tools/test_ui.py
-      - name: Test mouse input and virtual UART
-        run: python tools/simulator.py --test
+      - name: Build the Windows simulator
+        run: python tools/simulator.py --build-only
+      - name: Test virtual UART and package the simulator
+        run: python tools/package_simulator.py
+      - name: Save Windows preview
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          path: build-check/COMTOOL-Simulator-Windows-x64.zip
+          if-no-files-found: error
+          archive: false
+          retention-days: 30
