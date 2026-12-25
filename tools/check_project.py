@@ -27,7 +27,7 @@ for item in files:
     check(project.parent, item.text)
 for entry in xml.findtext(".//Cads/VariousControls/IncludePath").split(";"):
     check(project.parent, entry)
-docs = list(root.glob("*.md")) + list((root / "docs").glob("*.md"))
+docs = list(root.glob("*.md")) + list((root / "docs").rglob("*.md"))
 for doc in docs:
     for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
         if not target.startswith(("https://", "http://", "#")):

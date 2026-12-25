@@ -57,23 +57,35 @@ static int contains(lv_obj_t *obj, const char *text)
     return 0;
 }
 
-static int smoke_test(void)
+/* Exercise actual pointer events, including the protocol tab and monitor. */
+static int try_bus(ComBus bus, const char *tx, const char *rx)
 {
-    step(100);
+    click(60 + 117 * bus, 48);
     click(400, 298); /* Configuration */
-    click(320, 244); /* Apply UART */
+    click(320, 244); /* Apply default configuration */
     step(500);
     click(70, 298);  /* Send page */
     click(320, 244); /* Send */
     step(500);
     click(230, 298); /* Monitor */
     step(100);
-    if (!contains(lv_scr_act(), "TX U2 AA 55") ||
-        !contains(lv_scr_act(), "RX U2 AA 55") || !pixels[10][10]) {
-        fprintf(stderr, "Virtual UART round trip missing from monitor\n");
-        return 1;
+    if (!contains(lv_scr_act(), tx) || !pixels[10][10] ||
+        (rx ? !contains(lv_scr_act(), rx) : !contains(lv_scr_act(), "RX 0 B"))) {
+        fprintf(stderr, "Unexpected simulated traffic on bus %d, expected %s and %s\n",
+                (int)bus, tx, rx ? rx : "no RX data");
+        return 0;
     }
-    puts("PASS: LVGL pointer input, configuration, UART send and simulated reply");
+    return 1;
+}
+
+static int smoke_test(void)
+{
+    step(100);
+    if (!try_bus(COM_UART, "TX U2 AA 55", "RX U2 AA 55") ||
+        !try_bus(COM_SPI, "TX 9F 00", "RX 9F 00") ||
+        !try_bus(COM_I2C, "TX 01 02 03 04", NULL) ||
+        !try_bus(COM_CAN, "TX 32 01 02", NULL)) return 1;
+    puts("PASS: LVGL pointer input, configuration and monitor on UART, SPI, I2C and CAN");
     return 0;
 }
 

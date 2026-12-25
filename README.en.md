@@ -8,11 +8,15 @@ COMTOOL started as a graduation project for the STM32F407ZG. Its 480 × 320 Chin
 | --- | --- |
 | ![UART send screen](docs/images/ui-send.png) | ![CAN configuration](docs/images/ui-can-config.png) |
 
-These are host renders of the firmware UI with simulated communication. The current firmware still needs on-board validation. Licensing for original work is pending. Third-party notices apply separately.
+These are host renders of the firmware UI with simulated communication. The current firmware still needs on-board validation. Original code is available under [MIT](LICENSE). [Third-party notices](THIRD_PARTY.md) apply separately.
 
 ## Try it without a board
 
-**Windows x64 preview** · Sign in to GitHub and open a successful main build under [Host tests](https://github.com/ElegantJ/COMTOOL-STM32/actions/workflows/host.yml). Under Artifacts, download `COMTOOL-Simulator-Windows-x64.zip`, extract it and launch `COMTOOL-Simulator.exe`. Previews are unsigned and kept for 30 days.
+**Windows x64 preview** · [Download the simulator ZIP](https://github.com/ElegantJ/COMTOOL-STM32/releases/download/v0.1.0-alpha.1/COMTOOL-Simulator-Windows-x64.zip), extract it and launch `COMTOOL-Simulator.exe`. This preview is unsigned. Compare the output of the following command with `SHA256SUMS.txt` on the [release page](https://github.com/ElegantJ/COMTOOL-STM32/releases/tag/v0.1.0-alpha.1).
+
+```powershell
+Get-FileHash .\COMTOOL-Simulator-Windows-x64.zip -Algorithm SHA256
+```
 
 With Python 3.12 and MinGW-w64 GCC on Windows, run `python tools/simulator.py`. This builds the same LVGL interface as the firmware and opens a mouse-driven viewer. You can reopen `build-check/ui-host/COMTOOL-Simulator.exe` directly.
 
@@ -34,7 +38,7 @@ python tools/test_ui.py
 python tools/simulator.py --test
 ```
 
-Expect six passing suites, a glyph coverage report and PNGs in `build-check/ui-host/`. The last command runs the UART walkthrough headlessly and checks the monitor. No Keil installation or external slave board is needed. See [component notices](THIRD_PARTY.md) and [changes](CHANGELOG.md).
+Expect six passing suites, a glyph coverage report and PNGs in `build-check/ui-host/`. The last command uses simulated clicks to configure all four buses, send default data and inspect the monitor. No Keil installation or external slave board is needed. See [component notices](THIRD_PARTY.md) and [changes](CHANGELOG.md).
 
 ## Follow a request through the code
 

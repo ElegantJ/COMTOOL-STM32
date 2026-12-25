@@ -23,4 +23,8 @@ Please include the commit, environment, shortest reproduction, expected behavior
 3. 修改中断、时序或接线时，按[实机清单](docs/VALIDATION.md)记录板卡、步骤和结果。State which board checks were run and mark the rest untested.
 4. 提交时说明问题、改动与验证范围。Keep generated Keil objects, user settings, personal data and unlicensed assets out of the change. Include source and license details for dependencies.
 
-请在项目明确发布许可后再提交外部代码。Until the project license is settled, please start with an issue or reproduction steps.
+## 许可 / Licensing
+
+原创代码按 [MIT](LICENSE) 许可贡献。请确认你有权提交改动，并在引入第三方材料时注明来源、版本和授权条款，更新[第三方声明](THIRD_PARTY.md)。
+
+Submit original code under the [MIT license](LICENSE). Check that you have the right to contribute it. Preserve upstream notices and record third-party sources, versions and license terms in [THIRD_PARTY.md](THIRD_PARTY.md).

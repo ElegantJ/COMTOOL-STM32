@@ -2,7 +2,7 @@
 
 **STM32F407ZG · FreeRTOS · LVGL 8.3.11 · 480 × 320**
 
-[English](README.en.md) · [硬件验收](docs/VALIDATION.md) · [维护指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md) · [第三方许可](THIRD_PARTY.md)
+[English](README.en.md) · [下载 Windows 模拟器](https://github.com/ElegantJ/COMTOOL-STM32/releases/download/v0.1.0-alpha.1/COMTOOL-Simulator-Windows-x64.zip) · [硬件验收](docs/VALIDATION.md) · [维护指南](CONTRIBUTING.md) · [版本记录](CHANGELOG.md)
 
 COMTOOL is a touchscreen bus terminal for UART, SPI, I²C and classic CAN. You can test the firmware's request handling and render its Chinese interface on a PC without a board. Physical bus validation is pending. [English quick start](README.en.md)
 
@@ -12,13 +12,17 @@ COMTOOL is a touchscreen bus terminal for UART, SPI, I²C and classic CAN. You c
 | --- | --- |
 | ![UART 十六进制发送](docs/images/ui-send.png) | ![CAN 回环与远程帧](docs/images/ui-can-config.png) |
 
-两张图均来自 PC 上运行的真实 LVGL 界面，收发服务由测试程序模拟。当前版本处于开发阶段，实机记录见[验收清单](docs/VALIDATION.md)。原创代码的开源许可仍待确认，第三方材料保留各自的许可和版权声明。
+两张图均来自 PC 上运行的真实 LVGL 界面，收发服务由测试程序模拟。当前版本待实机验证，详见[验收清单](docs/VALIDATION.md)。原创代码采用 [MIT 许可证](LICENSE)，依赖库和字体遵循[各自的许可](THIRD_PARTY.md)。
 
 ## 在 Windows 上试用
 
-**免编译体验** · 登录 GitHub 后，在 [Host tests](https://github.com/ElegantJ/COMTOOL-STM32/actions/workflows/host.yml) 选择一次成功的 main 分支构建，从 Artifacts 下载 `COMTOOL-Simulator-Windows-x64.zip`，解压并打开 `COMTOOL-Simulator.exe`。预览程序未签名，构建产物保留 30 天。也可以从源码构建。
+**免编译体验** · 从 [v0.1.0-alpha.1 发布页](https://github.com/ElegantJ/COMTOOL-STM32/releases/tag/v0.1.0-alpha.1) 下载 `COMTOOL-Simulator-Windows-x64.zip`，解压并打开 `COMTOOL-Simulator.exe`。预览程序未签名。可在下载目录中执行以下命令，将结果与同一发布页的 `SHA256SUMS.txt` 核对。
 
-准备 Python 3.12 和 MinGW-w64 GCC，将两者加入 PATH。从仓库根目录运行：
+```powershell
+Get-FileHash .\COMTOOL-Simulator-Windows-x64.zip -Algorithm SHA256
+```
+
+**从源码运行** · 准备 Python 3.12 和 MinGW-w64 GCC，将两者加入 PATH。从仓库根目录运行：
 
 ```powershell
 python tools/simulator.py
@@ -50,7 +54,7 @@ python tools/test_ui.py
 python tools/simulator.py --test
 ```
 
-前两条命令只依赖 Python 标准库和 GCC。第一条应输出 `log`、`service`、`uart`、`can`、`spi`、`i2c` 六个 PASS，第二条检查 UI 字形清单。界面测试把 PNG 写入 `build-check/ui-host/`。最后一条自动执行上面的 UART 操作并检查收发记录。
+前两条命令只依赖 Python 标准库和 GCC。第一条应输出 `log`、`service`、`uart`、`can`、`spi`、`i2c` 六个 PASS，第二条检查 UI 字形清单。界面测试把 PNG 写入 `build-check/ui-host/`。最后一条用模拟点击逐一配置四条总线、发送默认数据并检查监视页。
 
 **可以先看一个容易出错的场景。** 在 CAN 页面提交配置，随即切换到 UART。稍后到达的确认应只更新 CAN 的状态。[界面测试](tests/test_ui.c)检查这个行为，[服务测试](tests/test_service.c)则让两个总线以不同顺序消费请求，验证数据复制和路由。欢迎按[贡献指南](CONTRIBUTING.md)补充新的复现用例。
 

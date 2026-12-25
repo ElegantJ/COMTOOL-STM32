@@ -1,6 +1,8 @@
 # Third-party notices · 第三方组件
 
-Project-level licensing covers original contributions only. Keep the upstream notices when redistributing these components or binaries that include them. Component-specific file headers take precedence over this inventory.
+COMTOOL 原创代码采用 [MIT 许可证](LICENSE)。下表中的第三方组件、字体及厂商生成代码保留各自的许可和版权声明。
+
+The project [MIT license](LICENSE) covers original contributions only. Keep the upstream notices when redistributing these components or binaries that include them. Component-specific file headers take precedence over this inventory.
 
 | Component | Included material and notices |
 | --- | --- |

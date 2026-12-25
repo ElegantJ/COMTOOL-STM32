@@ -3,6 +3,7 @@ name: Host tests
 on:
   push:
     branches: [main]
+    tags: ['v*-alpha.*']
   pull_request:
   workflow_dispatch:
 
@@ -37,7 +38,7 @@ jobs:
         run: python tools/test_ui.py
       - name: Build the Windows simulator
         run: python tools/simulator.py --build-only
-      - name: Test virtual UART and package the simulator
+      - name: Package, extract and test all four virtual buses
         run: python tools/package_simulator.py
       - name: Save Windows preview
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -47,3 +48,44 @@ jobs:
           if-no-files-found: error
           archive: false
           retention-days: 30
+      - name: Store verified release files
+        if: github.event_name == 'push' && github.ref_type == 'tag'
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-assets
+          path: |
+            build-check/COMTOOL-Simulator-Windows-x64.zip
+            build-check/SHA256SUMS.txt
+          if-no-files-found: error
+          retention-days: 7
+
+  publish-preview:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: host
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-assets
+          path: dist
+      - name: Verify and publish the tagged preview
+        working-directory: dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          test -s "../docs/releases/$TAG.md"
+          sha256sum --check SHA256SUMS.txt
+          gh release create "$TAG" COMTOOL-Simulator-Windows-x64.zip SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "COMTOOL $TAG · STM32 terminal & Windows simulator" \
+            --notes-file "../docs/releases/$TAG.md"
